@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schreibfortschritt teilen</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1>✍️ Schreibfortschritt</h1>
+            <p class="tagline">Teile deinen Fortschritt am Manuskript</p>
+        </header>
+
+        <main class="main">
+            <section class="add-book">
+                <h2>Neues Projekt hinzufügen</h2>
+                <form id="book-form" class="book-form">
+                    <div class="form-group">
+                        <label for="book-title">Titel / Arbeitstitel</label>
+                        <input type="text" id="book-title" placeholder="z.B. Mein neuer Roman" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="target-words">Wortziel</label>
+                        <input type="number" id="target-words" placeholder="80.000" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-chapters">Kapitel (optional)</label>
+                        <input type="number" id="book-chapters" placeholder="z.B. 12" min="0">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Projekt hinzufügen</button>
+                </form>
+            </section>
+
+            <section class="my-books">
+                <h2>Meine Projekte</h2>
+                <div id="book-list" class="book-list">
+                    <!-- Projekte werden hier dynamisch eingefügt -->
+                </div>
+                <p id="empty-state" class="empty-state">Noch keine Projekte. Füge dein erstes Manuskript hinzu!</p>
+            </section>
+        </main>
+
+        <div id="share-modal" class="modal">
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <h3>Fortschritt teilen</h3>
+                <div id="share-preview" class="share-preview"></div>
+                <div class="share-actions">
+                    <button id="copy-btn" class="btn btn-secondary">📋 In Zwischenablage kopieren</button>
+                    <button id="share-btn" class="btn btn-primary">📤 Teilen (falls unterstützt)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
